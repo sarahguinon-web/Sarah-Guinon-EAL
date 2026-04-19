@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarah Guinon EAL | Research Meets Reality</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold-dark: #E6B800;
+    --gold-deeper: #B8860B;
+    --cream: #FFFBEB;
+    --cream-dark: #FFF3C4;
+    --black: #1A1A1A;
+    --charcoal: #2D2D2D;
+    --mid: #5A5A5A;
+    --light: #8A8A8A;
+    --white: #FFFFFF;
+    --card-border: rgba(0,0,0,0.08);
+    --section-pad: 5rem 2rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--black); line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,251,235,0.95); backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px;
+  }
+  .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--black); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--gold-deeper); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-deeper); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding: 7rem 2rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-text h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -2px; color: var(--black); }
+  .hero-text h1 span { color: var(--gold-deeper); }
+  .hero-subtitle { font-size: 1.15rem; font-weight: 600; color: var(--gold-deeper); margin: 0.75rem 0 1.5rem; letter-spacing: 2px; text-transform: uppercase; }
+  .hero-text p { font-size: 1rem; color: var(--mid); line-height: 1.8; max-width: 520px; }
+  .hero-ctas { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--black); padding: 0.8rem 1.8rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--black); padding: 0.8rem 1.8rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; text-decoration: none; border: 2px solid var(--black); cursor: pointer; transition: all 0.2s; display: inline-block; }
+  .btn-outline:hover { background: var(--black); color: var(--gold); }
+  .hero-image-side { display: flex; justify-content: center; align-items: center; }
+  .hero-avatar-ring {
+    width: 420px; height: 420px; border-radius: 50%;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-avatar-ring::before {
+    content: ''; position: absolute; inset: -12px;
+    border-radius: 50%; border: 3px dashed var(--gold-deeper); opacity: 0.5;
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .avatar-placeholder {
+    width: 380px; height: 380px; border-radius: 50%;
+    background: linear-gradient(135deg, #FFD700, #E6B800);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 5rem; color: var(--black); font-weight: 800;
+    border: 4px solid var(--white);
+  }
+  .avatar-initials { font-size: 6rem; font-weight: 800; color: rgba(0,0,0,0.2); }
+  .avatar-label { font-size: 0.85rem; font-weight: 600; color: rgba(0,0,0,0.5); letter-spacing: 2px; margin-top: 0.5rem; }
+
+  /* SECTION COMMON */
+  section { padding: var(--section-pad); }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-deeper); margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; letter-spacing: -1px; color: var(--black); margin-bottom: 1rem; line-height: 1.2; }
+  .section-lead { font-size: 1.05rem; color: var(--mid); max-width: 680px; line-height: 1.8; }
+
+  /* MYTHS SECTION */
+  #myths { background: var(--black); }
+  #myths .section-tag { color: var(--gold); }
+  #myths .section-title { color: var(--white); }
+  #myths .section-lead { color: rgba(255,255,255,0.65); }
+  .myths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .flip-card { perspective: 1000px; height: 260px; cursor: pointer; }
+  .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .flip-card-front { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+  .flip-card-back { background: var(--gold); transform: rotateY(180deg); }
+  .myth-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 4px 10px; border-radius: 50px; display: inline-block; width: fit-content; }
+  .myth-front-label { background: rgba(255,215,0,0.2); color: var(--gold); }
+  .myth-back-label { background: rgba(0,0,0,0.15); color: var(--black); }
+  .flip-card-front p { font-size: 1rem; font-weight: 600; color: var(--white); line-height: 1.5; }
+  .flip-card-back p { font-size: 0.9rem; font-weight: 500; color: var(--black); line-height: 1.6; }
+  .flip-hint { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+  .flip-hint-back { font-size: 0.75rem; color: rgba(0,0,0,0.4); }
+
+  /* STRATEGY HUB */
+  #strategies { background: var(--cream); }
+  .tab-bar { display: flex; gap: 0.5rem; margin: 2rem 0 1.5rem; flex-wrap: wrap; }
+  .tab-btn { padding: 0.6rem 1.4rem; border-radius: 50px; font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; background: var(--white); color: var(--mid); border-color: var(--card-border); }
+  .tab-btn.active { background: var(--gold); color: var(--black); border-color: var(--gold); }
+  .tab-btn:hover:not(.active) { border-color: var(--gold-deeper); color: var(--black); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .accordion { margin-bottom: 1rem; border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; background: var(--white); }
+  .accordion-header { padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; font-size: 1rem; color: var(--black); transition: background 0.2s; }
+  .accordion-header:hover { background: var(--cream-dark); }
+  .accordion-icon { font-size: 1.2rem; transition: transform 0.3s; color: var(--gold-deeper); font-weight: 700; }
+  .accordion.open .accordion-icon { transform: rotate(45deg); }
+  .accordion-body { display: none; padding: 0 1.5rem 1.5rem; }
+  .accordion.open .accordion-body { display: block; }
+  .strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  .strategy-block { padding: 1rem 1.2rem; border-radius: 10px; }
+  .strategy-block.what { background: rgba(255,215,0,0.12); border-left: 3px solid var(--gold-deeper); }
+  .strategy-block.why { background: rgba(0,0,0,0.03); border-left: 3px solid var(--mid); }
+  .strategy-block.how { background: rgba(255,215,0,0.06); border-left: 3px solid var(--gold); }
+  .strategy-block h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-deeper); margin-bottom: 0.5rem; }
+  .strategy-block p, .strategy-block ol, .strategy-block ul { font-size: 0.88rem; color: var(--mid); line-height: 1.7; }
+  .strategy-block ol, .strategy-block ul { padding-left: 1.2rem; }
+  .strategy-block li { margin-bottom: 0.3rem; }
+  .reflection-tip { margin-top: 1rem; padding: 0.8rem 1.2rem; background: var(--cream-dark); border-radius: 8px; border-left: 3px solid var(--gold); }
+  .reflection-tip span { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-deeper); display: block; margin-bottom: 0.3rem; }
+  .reflection-tip p { font-size: 0.85rem; color: var(--charcoal); }
+
+  /* AI TOOLBOX */
+  #ai-toolbox { background: #1A1A1A; }
+  #ai-toolbox .section-tag { color: var(--gold); }
+  #ai-toolbox .section-title { color: var(--white); }
+  #ai-toolbox .section-lead { color: rgba(255,255,255,0.6); }
+  .prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .prompt-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; transition: border-color 0.2s; }
+  .prompt-card:hover { border-color: var(--gold); }
+  .prompt-category { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .prompt-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .prompt-why { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 1rem; }
+  .prompt-box { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px; padding: 1rem; position: relative; }
+  .prompt-box code { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--gold); line-height: 1.7; display: block; white-space: pre-wrap; }
+  .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; background: rgba(255,215,0,0.15); border: 1px solid rgba(255,215,0,0.3); color: var(--gold); padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .copy-btn:hover { background: rgba(255,215,0,0.3); }
+
+  /* REFERENCES */
+  #references { background: var(--cream-dark); }
+  .refs-columns { columns: 2; column-gap: 3rem; margin-top: 2rem; }
+  .ref-item { break-inside: avoid; margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--mid); line-height: 1.7; padding-left: 1.5rem; text-indent: -1.5rem; }
+  .ref-item strong { color: var(--black); }
+
+  /* FOOTER */
+  footer { background: var(--black); padding: 2rem; text-align: center; }
+  footer p { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+  footer span { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-avatar-ring { width: 260px; height: 260px; }
+    .avatar-placeholder { width: 230px; height: 230px; }
+    .hero-image-side { order: -1; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .refs-columns { columns: 1; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sarah <span>Guinon</span> EAL</div>
+  <ul class="nav-links">
+    <li><a href="#myths">Myths</a></li>
+    <li><a href="#strategies">Strategies</a></li>
+    <li><a href="#ai-toolbox">AI Toolbox</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#myths" class="btn-primary" style="padding:0.4rem 1rem;font-size:0.8rem;">Book a Session</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="section-inner" style="padding-top:0;">
+  <div class="hero">
+    <div class="hero-text reveal">
+      <div class="hero-subtitle">Research Meets Reality</div>
+      <h1>Hello, I'm<br><span>Sarah Guinon.</span></h1>
+      <p style="margin-top:1rem;">I am an EAL educator, researcher, and consultant working at the intersection of second language acquisition theory and the daily realities of multilingual classrooms. My work helps teachers move beyond good intentions towards evidence-based practice that genuinely shifts outcomes for EAL learners.</p>
+      <div class="hero-ctas">
+        <a href="#strategies" class="btn-primary">Explore the Hub</a>
+        <a href="#ai-toolbox" class="btn-outline">AI Toolbox</a>
+      </div>
+    </div>
+    <div class="hero-image-side reveal">
+      <div class="hero-avatar-ring">
+        <div class="avatar-placeholder">
+          <div class="avatar-initials">SG</div>
+          <div class="avatar-label">EAL EDUCATOR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MYTHS & NEEDS -->
+<section id="myths">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Pedagogical Pivot</div>
+      <h2 class="section-title">Myths vs. Multilingual Needs</h2>
+      <p class="section-lead">Flip each card to move from a common classroom misconception to the research-backed reality that should shape your practice.</p>
+    </div>
+    <div class="myths-grid reveal">
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="myth-label myth-front-label">Myth 01</div>
+            <p>"They'll pick it up naturally. Just give it time."</p>
+            <div class="flip-hint">Tap to reveal the research</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="myth-label myth-back-label">The Need</div>
+            <p>Conversational fluency (BICS) may develop in 1 to 2 years, but academic language proficiency (CALP) typically requires 5 to 7 years of structured, supported instruction. Immersion alone is not enough. (Cummins, 2000)</p>
+            <div class="flip-hint-back">Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="myth-label myth-front-label">Myth 02</div>
+            <p>"Using their home language in class slows down English acquisition."</p>
+            <div class="flip-hint">Tap to reveal the research</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="myth-label myth-back-label">The Need</div>
+            <p>Using the L1 reduces cognitive load and frees working memory so students can process complex content. Students with the strongest L1 foundation achieve the highest levels of academic English long-term. (Thomas and Collier, 2002)</p>
+            <div class="flip-hint-back">Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="myth-label myth-front-label">Myth 03</div>
+            <p>"If a student speaks fluently, they can handle grade-level academic work."</p>
+            <div class="flip-hint">Tap to reveal the research</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="myth-label myth-back-label">The Need</div>
+            <p>Social language (BICS) is visible and often fluent, but academic language (CALP) develops beneath the surface. Students may appear to be coping whilst still requiring substantial language support. (Cummins, 2000)</p>
+            <div class="flip-hint-back">Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="myth-label myth-front-label">Myth 04</div>
+            <p>"A quiet EAL student is not engaged or not trying."</p>
+            <div class="flip-hint">Tap to reveal the research</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="myth-label myth-back-label">The Need</div>
+            <p>EAL learners frequently experience a silent period. Below the surface they are translating, decoding, rehearsing, and self-monitoring. Silence is not absence. It is often cognitive overload. (Krashen, 1982)</p>
+            <div class="flip-hint-back">Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="myth-label myth-front-label">Myth 05</div>
+            <p>"Giving EAL students extra support is lowering the bar for them."</p>
+            <div class="flip-hint">Tap to reveal the research</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="myth-label myth-back-label">The Need</div>
+            <p>Scaffolds are not a sign of weakness. They are temporary supports that teach structures and strategies students will eventually use independently. Training wheels are a stage, not a failure. (Hammond and Gibbons, 2005)</p>
+            <div class="flip-hint-back">Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="myth-label myth-front-label">Myth 06</div>
+            <p>"Code-switching is a sign of confusion or weak language skills."</p>
+            <div class="flip-hint">Tap to reveal the research</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="myth-label myth-back-label">The Need</div>
+            <p>Code-switching is a sign of high-level executive function and cognitive flexibility. A bilingual brain is like a Swiss Army Knife: the student is choosing the sharpest tool for the task at hand. (Thomas and Collier, 2002)</p>
+            <div class="flip-hint-back">Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY HUB -->
+<section id="strategies">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Interactive Strategy Hub</div>
+      <h2 class="section-title">Evidence-Based Strategies</h2>
+      <p class="section-lead">Select a domain and expand each strategy to see the what, why, and how. Every strategy includes a student reflection tip to build learner metacognition.</p>
+    </div>
+    <div class="tab-bar reveal">
+      <button class="tab-btn active" onclick="switchTab('speaking', this)">Speaking</button>
+      <button class="tab-btn" onclick="switchTab('listening', this)">Listening</button>
+      <button class="tab-btn" onclick="switchTab('vocabulary', this)">Vocabulary</button>
+      <button class="tab-btn" onclick="switchTab('writing', this)">Writing</button>
+      <button class="tab-btn" onclick="switchTab('feedback', this)">Feedback</button>
+    </div>
+
+    <!-- SPEAKING -->
+    <div id="tab-speaking" class="tab-panel active reveal">
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Think-Pair-Share with Language Frames
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>Students think independently, discuss with a partner using a provided sentence frame, then share with the class. The frame removes the linguistic barrier to participation.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Krashen's Affective Filter hypothesis (1985) shows that anxiety creates a mental block that stops language absorption. A safe partner to practise with lowers this filter before public speaking is required.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Display the prompt and a sentence frame ("I think this is important because...").</li>
+                <li>Allow 60 seconds of silent thinking time.</li>
+                <li>Students discuss with a partner for 2 minutes.</li>
+                <li>Cold-call or volunteer pairs share. Affirm the language used, not just the content.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>After the activity, ask students: "Which word or phrase from your partner's answer do you want to remember? Write it down and use it in your written response."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Exploratory Talk Before Written Output
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>Students are given structured time to talk through their ideas (in any language) before they are required to write. This hesitant, exploratory speech is intentional and productive.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Mercer (2017) shows that when EAL students use exploratory talk, their eventual written output is significantly more sophisticated. Oracy is the rehearsal room; writing is opening night.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Before a writing task, pose the question verbally first.</li>
+                <li>Allow 3 minutes of partner talk. Permit L1 use during this phase.</li>
+                <li>Students jot down three key words from their discussion.</li>
+                <li>Begin writing using these words as anchors.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>Prompt students: "Draw a line between your talk notes and your first sentence. Did your talking change what you planned to write? How?"</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Academic Conversation Stems
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>A classroom display and student card with specific academic discourse moves: clarifying, building on, paraphrasing, and challenging. Students are taught to use these explicitly in discussion.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Zwiers (2014) argues that students need to be taught the specific moves of academic talk. Content is the gym equipment; the language goal is the personal trainer who teaches correct form.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Create a laminated card with stems: "I want to build on what X said...", "I am not sure I understand. Could you clarify..."</li>
+                <li>Model using two stems yourself before the discussion.</li>
+                <li>Set a language goal: each student must use at least one stem during the lesson.</li>
+                <li>Debrief by asking which stems students used and how they felt.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>At the end of discussion, students complete: "The conversation move I used today was ___ and I used it when ___. Next time I want to try ___."</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LISTENING -->
+    <div id="tab-listening" class="tab-panel reveal">
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Pre-Teaching Vocabulary Before Audio or Video
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>Before any listening task, the teacher explicitly teaches the five to eight highest-frequency or most concept-critical words from the audio using visual anchors, bilingual support, and pronunciation modelling.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Nation (2013) demonstrates that vocabulary is the foundation for comprehension. Without the key words, students are attempting to cook a meal with only water and salt. Pre-teaching stocks the pantry before the lesson begins.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Identify the eight most critical words from the text or audio in advance.</li>
+                <li>Display each with an image, a simple definition, and a phonetic guide.</li>
+                <li>Have students repeat the pronunciation chorally.</li>
+                <li>Students write an example sentence in their own context before listening begins.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>After listening, students circle any pre-taught words they actually heard. They then rate: "I recognised it = 1 star. I understood it in context = 2 stars. I could use it = 3 stars."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Chunked Listening with Comprehension Stops
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>Rather than playing an audio or video in full, the teacher pauses at planned intervals and uses a brief structured check before continuing. Each chunk is a manageable cognitive unit.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Sweller et al. (2011) confirm that when cognitive load exceeds working memory capacity, new information cannot be processed. Chunking reduces extraneous load and keeps EAL learners inside the Zone of Proximal Development throughout the task.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Script three to four pause points before the lesson.</li>
+                <li>At each stop, pose one closed and one open question.</li>
+                <li>Students discuss with a partner using a sentence stem before the group share.</li>
+                <li>Clarify misunderstandings before playing the next chunk.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>At each stop, students complete a sticky note: "One thing I understood. One thing that confused me." Collect at the end to inform the next lesson's vocabulary focus.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VOCABULARY -->
+    <div id="tab-vocabulary" class="tab-panel reveal">
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Marginal Glossaries and Bilingual Word Banks
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>A table attached to any text or task sheet. Column A contains the academic term, Column B a student-friendly definition, and Column C an example sentence in a different context. An optional Column D provides the L1 translation.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Webb (2007) confirms that vocabulary requires repeated exposure across contexts. Cummins (2000) adds that allowing L1 access reduces cognitive load, freeing working memory so students can engage with content rather than decoding language.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Identify eight high-level academic terms from the text before the lesson.</li>
+                <li>Build the three-column table using a word processor or AI tool.</li>
+                <li>Provide it at the top of the worksheet, not at the back.</li>
+                <li>Encourage students to add their own L1 translation in a fourth column.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>At the end of the task, students highlight the two words they found most useful in the glossary. They then write one original sentence using each. These become their personal vocabulary bank entries.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Synonym Laddering (Tier 1 to Tier 3)
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>A visual scaffold that links everyday words (Tier 1) to curriculum-level synonyms (Tier 2) and then to discipline-specific academic terms (Tier 3). Students climb the ladder rather than being dropped at the top.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>EAL learners often know a concept but get stuck on its academic label. By showing the synonym relationship explicitly, teachers activate existing knowledge and reduce the cognitive distance between what students know and what the text requires.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Display a three-rung ladder graphic before any text-heavy lesson.</li>
+                <li>Rung 1: the everyday word (e.g. "change"). Rung 2: the mid-tier word (e.g. "transform"). Rung 3: the academic word (e.g. "metamorphose").</li>
+                <li>Students practise moving up and down the ladder in spoken sentences first.</li>
+                <li>Set a writing goal: use the Tier 3 word at least once in their response.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>Students ask themselves: "What rung am I using in my writing right now? Can I climb one rung higher in this sentence without losing the meaning?" This builds vocabulary precision over time.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- WRITING -->
+    <div id="tab-writing" class="tab-panel reveal">
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Argument Skeleton: Point, Evidence, Explanation
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>A scaffolded writing frame that explicitly labels the structural components of a persuasive paragraph: [Point], [Evidence/Example], and [Explanation]. Students see the skeleton before they add the flesh of their own ideas.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Gibbons (2015) argues that students need message redundancy: multiple ways to access the required structure. Without the blueprint, students may have the bricks (facts) but lack the linguistic cement to build them into a coherent argument.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Provide a model paragraph with the labels [Point], [Evidence], [Explanation] visible in brackets within the text.</li>
+                <li>Students annotate a second model paragraph to identify the three parts.</li>
+                <li>Students write their own paragraph using a frame with the labels still visible as prompts.</li>
+                <li>Students then write a second paragraph without the frame, from memory.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>After writing, students underline their point in one colour, their evidence in another, and their explanation in a third. If any colour is missing, they know exactly which part to add. This makes the structure visible and self-correctable.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Transition Word Illumination
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>All logical connectives and transition words (however, consequently, furthermore, nevertheless) are bolded or highlighted in any model text so EAL learners can track the flow of argument rather than losing the thread in dense academic prose.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>EAL learners often struggle to follow the skeleton of an argument. Transition words are the signposts of academic discourse. Making them visually salient reduces the cognitive effort required to parse structure, freeing attention for content comprehension.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Before distributing a model text, use find-and-replace to bold all connectives.</li>
+                <li>Ask students: "Each time you see a bold word, predict: is the writer about to agree, disagree, add information, or give a result?"</li>
+                <li>Students create their own colour-coded connective bank for future writing.</li>
+                <li>Set a language goal: three connectives minimum in the next written task.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>Students read their own draft aloud, pausing at every connective. They ask: "Is this connective doing the job I think it is? Does the sentence before it actually support what comes after?" This trains logical coherence awareness.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FEEDBACK -->
+    <div id="tab-feedback" class="tab-panel reveal">
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Separating Language Demand from Content Knowledge
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>When giving written feedback, the teacher explicitly marks language errors separately from conceptual errors. This ensures that a student's understanding of the content is not obscured by their developing English proficiency.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Dr Eowyn Crisfield argues that an assessment without construct validity is like a broken thermometer: it gives a reading, but not the one we think it is giving. If we penalise language when assessing content, we are measuring English proficiency, not subject knowledge.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Design a two-column feedback template: Content Strengths / Content Next Steps on the left; Language Strengths / Language Next Steps on the right.</li>
+                <li>Assess the conceptual argument first, before reading for language.</li>
+                <li>Share the content grade first in verbal conferences so students know their thinking is valued.</li>
+                <li>Set one language target per piece; avoid overwhelming students with multiple corrections.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>Students respond to feedback by completing: "My teacher said my strongest idea was ___. The language I am working on is ___. In my next piece I will try to ___." This closes the feedback loop and builds metacognitive agency.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          Targeted Recasting in Verbal Feedback
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="strategy-grid">
+            <div class="strategy-block what">
+              <h4>What</h4>
+              <p>When a student makes a grammatical error during a verbal contribution, the teacher immediately restates the sentence correctly without flagging it as an error. The recast models the correct form without interrupting the flow of thinking.</p>
+            </div>
+            <div class="strategy-block why">
+              <h4>Why</h4>
+              <p>Overt correction raises the affective filter (Krashen, 1985) and can silence EAL learners in future discussions. Recasting provides implicit corrective feedback that does not carry the social cost of public correction, keeping participation rates high whilst modelling accurate language use.</p>
+            </div>
+            <div class="strategy-block how">
+              <h4>How</h4>
+              <ol>
+                <li>Listen for the intended meaning first. Respond to the content with genuine engagement.</li>
+                <li>Embed the recast naturally in your response: "Yes! So when you say the character changed, you noticed that he became more resilient over time..."</li>
+                <li>Do not repeat the error. Do not label the correction. Just model.</li>
+                <li>Keep a brief record of common errors to address later in a whole-class mini-lesson.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="reflection-tip">
+            <span>Student Reflection Tip</span>
+            <p>At the end of class discussion, students write down one phrase they heard the teacher use that they want to borrow. They practise using it in their exit ticket sentence. This turns recasts into actively acquired language.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI TOOLBOX -->
+<section id="ai-toolbox">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">AI-Powered Inclusion</div>
+      <h2 class="section-title">The AI Prompt Library</h2>
+      <p class="section-lead">These prompts turn AI into an accessibility tool for multilingual learners. Each is paired with a pedagogical rationale so you understand why it works, not just how to use it.</p>
+    </div>
+    <div class="prompt-grid reveal">
+
+      <div class="prompt-card">
+        <div class="prompt-category">Vocabulary Access</div>
+        <div class="prompt-title">Synonym Bracketing</div>
+        <div class="prompt-why">EAL learners often know a concept but get stuck on academic vocabulary. Inline synonyms reduce the cognitive interruption of unknown words without requiring students to leave the text.</div>
+        <div class="prompt-box">
+          <code>Put easier synonyms for harder words in brackets next to the harder words throughout this text. Example: "delicious (yummy)." Do not change any other words in the text.</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-category">Bilingual Support</div>
+        <div class="prompt-title">English/Chinese Glossary</div>
+        <div class="prompt-why">Allowing access to L1 reduces cognitive load and frees working memory (Sweller et al., 2011). A bilingual glossary enables students to grasp complex concepts without being blocked by unfamiliar terminology.</div>
+        <div class="prompt-box">
+          <code>Create an English/Chinese bilingual glossary table for the hardest academic terms in this text. Place it at the top of the document. Include: the term, a simple English definition, and the Chinese translation.</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-category">Visual Accessibility</div>
+        <div class="prompt-title">Dyslexia-Friendly Formatting</div>
+        <div class="prompt-why">Visual fatigue compounds language fatigue for EAL learners. Reformatting text with increased line spacing and chunked paragraphs reduces extraneous cognitive load without changing the intellectual demand of the content.</div>
+        <div class="prompt-box">
+          <code>Reformat this text for readability. Use short paragraphs of no more than four sentences. Add a clear sub-heading above each paragraph that summarises its main idea. Increase visual spacing between sections. Do not change the content or vocabulary.</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-category">Cultural Responsiveness</div>
+        <div class="prompt-title">Hong Kong Cultural Audit</div>
+        <div class="prompt-why">Students engage more deeply when examples reflect their lived experience. Culturally irrelevant examples create unnecessary cognitive distance between the student and the concept being taught.</div>
+        <div class="prompt-box">
+          <code>Audit this text for cultural responsiveness. Identify any examples, names, places, or cultural references that may be unfamiliar to students from a Hong Kong or Chinese background. Suggest culturally relevant replacements that preserve the original learning objective.</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-category">Phonetic Support</div>
+        <div class="prompt-title">Pronunciation Guides</div>
+        <div class="prompt-why">Reading aloud is a key oracy skill, but English phonics is notoriously inconsistent. Providing phonetic guides for difficult words removes the barrier to participation in speaking tasks and reduces the affective filter around pronunciation anxiety.</div>
+        <div class="prompt-box">
+          <code>Identify the eight most phonetically difficult words in this text. Add a simple phonetic pronunciation guide in brackets after each one. Use everyday sounds, not IPA. Example: "subtle (sut-ul)", "conscience (kon-shuns)".</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-category">Scaffolded Output</div>
+        <div class="prompt-title">Check-for-Understanding Questions</div>
+        <div class="prompt-why">EAL students have difficulty with output tasks when they are not given a linguistic entry point. Sentence starters reduce the blank-page anxiety and provide the syntactic scaffolding needed to begin producing academic English.</div>
+        <div class="prompt-box">
+          <code>Add two comprehension questions after every second paragraph in this text. For each question, provide a sentence starter to help the student begin their response. Example: "The author suggests that..." or "One reason why this matters is..."</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-category">Executive Summary</div>
+        <div class="prompt-title">Contextual Hook</div>
+        <div class="prompt-why">Activating prior knowledge before a challenging text prepares the cognitive schema needed for comprehension. A brief executive summary sets the scene without giving away the argument, priming the reader for deeper engagement.</div>
+        <div class="prompt-box">
+          <code>Before the main text, write a three-sentence "Executive Summary" in plain English (aimed at a 12-year-old reader). Explain what this text is about and what the reader should look for as they read it. Do not change the original text itself.</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-category">Argument Analysis</div>
+        <div class="prompt-title">Text Skeleton Plan</div>
+        <div class="prompt-why">EAL learners often struggle to see the structural skeleton of an argument. Making the underlying architecture explicit develops both reading comprehension and writing ability simultaneously.</div>
+        <div class="prompt-box">
+          <code>Analyse the structure of this text. Create a "skeleton plan" that identifies: (1) the main point of each paragraph, (2) the key evidence or example used, and (3) how the paragraph connects to the next one. Present this as a numbered table.</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Further Reading</div>
+      <h2 class="section-title">References</h2>
+      <p class="section-lead">All citations follow APA 7th Edition. These sources form the research backbone of the strategies and principles on this site.</p>
+    </div>
+    <div class="refs-columns reveal">
+      <p class="ref-item"><strong>August, D., and Shanahan, T. (Eds.). (2006).</strong> <em>Developing literacy in second-language learners: Report of the National Literacy Panel on Language-Minority Children and Youth.</em> Lawrence Erlbaum Associates.</p>
+      <p class="ref-item"><strong>Carlo, M. S., August, D., McLaughlin, B., Snow, C. E., Dressler, C., Lippman, D. N., Lively, T. J., and White, C. E. (2004).</strong> Closing the gap: Addressing the vocabulary needs of English-language learners in bilingual and mainstream classrooms. <em>Reading Research Quarterly, 39</em>(2), 188-215. https://doi.org/10.1598/RRQ.39.2.3</p>
+      <p class="ref-item"><strong>Cummins, J. (1979).</strong> Linguistic interdependence and the educational development of bilingual children. <em>Review of Educational Research, 49</em>(2), 222-251. https://doi.org/10.3102/00346543049002222</p>
+      <p class="ref-item"><strong>Cummins, J. (2000).</strong> <em>Language, power and pedagogy: Bilingual children in the crossfire.</em> Multilingual Matters.</p>
+      <p class="ref-item"><strong>Education Endowment Foundation. (2021).</strong> <em>Teaching assistants: Evidence review.</em> EEF. https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/teaching-assistants</p>
+      <p class="ref-item"><strong>Friend, M., and Cook, L. (2016).</strong> <em>Interactions: Collaboration skills for school professionals</em> (8th ed.). Pearson.</p>
+      <p class="ref-item"><strong>Genesee, F., Geva, E., Dressler, C., and Kamil, M. (2006).</strong> Synthesis: Cross-linguistic relationships. In D. August and T. Shanahan (Eds.), <em>Developing literacy in second-language learners</em> (pp. 153-174). Lawrence Erlbaum.</p>
+      <p class="ref-item"><strong>Gibbons, P. (2002).</strong> <em>Scaffolding language, scaffolding learning.</em> Heinemann.</p>
+      <p class="ref-item"><strong>Gibbons, P. (2015).</strong> <em>Scaffolding language, scaffolding learning: Teaching English language learners in the mainstream classroom</em> (2nd ed.). Heinemann.</p>
+      <p class="ref-item"><strong>Hammond, J., and Gibbons, P. (2005).</strong> Putting scaffolding to work: The contribution of scaffolding in articulating ESL education. <em>Prospect, 20</em>(1), 6-30.</p>
+      <p class="ref-item"><strong>Honigsfeld, A., and Dove, M. G. (2019).</strong> <em>Collaborating for English learners: A foundational guide to integrated practices</em> (2nd ed.). Corwin.</p>
+      <p class="ref-item"><strong>Krashen, S. D. (1982).</strong> <em>Principles and practice in second language acquisition.</em> Pergamon Press.</p>
+      <p class="ref-item"><strong>Krashen, S. D. (1985).</strong> <em>The input hypothesis: Issues and implications.</em> Longman.</p>
+      <p class="ref-item"><strong>Long, M. H. (1996).</strong> The role of the linguistic environment in second language acquisition. In W. C. Ritchie and T. K. Bhatia (Eds.), <em>Handbook of second language acquisition</em> (pp. 413-468). Academic Press.</p>
+      <p class="ref-item"><strong>Mercer, N. (2017).</strong> <em>Words and minds: How we use language to think together.</em> Routledge.</p>
+      <p class="ref-item"><strong>Nation, I. S. P. (2013).</strong> <em>Learning vocabulary in another language</em> (2nd ed.). Cambridge University Press.</p>
+      <p class="ref-item"><strong>Sharples, J., Webster, R., and Blatchford, P. (2015).</strong> <em>Making best use of teaching assistants.</em> Education Endowment Foundation.</p>
+      <p class="ref-item"><strong>Swain, M. (1985).</strong> Communicative competence: Some roles of comprehensible input and comprehensible output in its development. In S. Gass and C. Madden (Eds.), <em>Input in second language acquisition</em> (pp. 235-253). Newbury House.</p>
+      <p class="ref-item"><strong>Sweller, J., Ayres, P., and Kalyuga, S. (2011).</strong> <em>Cognitive load theory.</em> Springer.</p>
+      <p class="ref-item"><strong>Thomas, W. P., and Collier, V. P. (2002).</strong> <em>A national study of school effectiveness for language minority students' long-term academic achievement.</em> Centre for Research on Education, Diversity and Excellence.</p>
+      <p class="ref-item"><strong>Vygotsky, L. S. (1978).</strong> <em>Mind in society: The development of higher psychological processes.</em> Harvard University Press.</p>
+      <p class="ref-item"><strong>Webb, S. (2007).</strong> The effects of repetition on vocabulary knowledge. <em>Applied Linguistics, 28</em>(1), 46-65. https://doi.org/10.1093/applin/aml048</p>
+      <p class="ref-item"><strong>Webster, R., Blatchford, P., and Russell, A. (2012).</strong> Challenging and changing how schools use teaching assistants: Findings from the Effective Deployment of Teaching Assistants project. <em>School Leadership and Management, 32</em>(3), 233-249.</p>
+      <p class="ref-item"><strong>Zwiers, J. (2014).</strong> <em>Building academic language: Meeting common core standards across disciplines</em> (2nd ed.). Jossey-Bass.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Sarah <span>Guinon</span> EAL. Research Meets Reality. All rights reserved.</p>
+  <p style="margin-top:0.5rem; font-size:0.75rem;">Designed with evidence. Built for practitioners.</p>
+</footer>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleAccordion(header) {
+  const acc = header.parentElement;
+  const isOpen = acc.classList.contains('open');
+  document.querySelectorAll('.accordion.open').forEach(a => a.classList.remove('open'));
+  if (!isOpen) acc.classList.add('open');
+}
+
+function copyPrompt(btn) {
+  const code = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = orig, 1800);
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
